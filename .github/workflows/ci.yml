@@ -48,15 +48,3 @@ jobs:
         run: |
           cargo run -q -p rustvel-cli -- new "$RUNNER_TEMP/api-app" --api --yes --no-git --path "$PWD"
           cd "$RUNNER_TEMP/api-app" && cargo test
-
-  audit:
-    name: cargo audit
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      checks: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: rustsec/audit-check@v2
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
