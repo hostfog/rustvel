@@ -37,7 +37,7 @@ rustvel-search = { path = "crates/rustvel-search", version = "1.0.1" }
 aes-gcm = "0.10"
 axum = { version = "0.8", features = ["ws", "multipart"] }
 futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
-tokio-tungstenite = "0.26"
+tokio-tungstenite = "0.29"
 rustvel-browser = { path = "crates/rustvel-browser", version = "1.0.1" }
 multer = "3"
 base64 = "0.22"
