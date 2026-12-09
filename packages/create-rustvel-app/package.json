@@ -1,6 +1,6 @@
 {
   "name": "create-rustvel-app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make a new Rustvel app: npx create-rustvel-app@latest my-app",
   "license": "MIT",
   "type": "module",
