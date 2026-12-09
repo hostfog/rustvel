@@ -496,6 +496,12 @@ mod tests {
         // ssh: run the last argument here. rsync: copy, dropping "user@host:".
         script(&bin.join("ssh"), "#!/bin/sh\nfor last; do :; done\nsh -c \"$last\"\n");
         script(&bin.join("rsync"), "#!/bin/sh\nfor last; do :; done\ndest=${last#*:}\nshift 4\nwhile [ $# -gt 1 ]; do cp -r \"$1\" \"$dest\"; shift; done\n");
+        // The remote deploy script targets Linux and uses GNU mv -T. Emulate
+        // that option locally so this integration test also runs on macOS/BSD.
+        script(
+            &bin.join("mv"),
+            "#!/bin/sh\nif [ \"$1\" = \"-Tf\" ]; then shift; rm -f \"$2\"; exec /bin/mv \"$1\" \"$2\"; fi\nexec /bin/mv \"$@\"\n",
+        );
         let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap_or_default());
         std::env::set_var("PATH", path);
 
