@@ -34,7 +34,7 @@ rustvel-social = { path = "crates/rustvel-social", version = "1.0.1" }
 rustvel-billing = { path = "crates/rustvel-billing", version = "1.0.1" }
 rustvel-search = { path = "crates/rustvel-search", version = "1.0.1" }
 
-aes-gcm = "0.10"
+aes-gcm = "0.11"
 axum = { version = "0.8", features = ["ws", "multipart"] }
 futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
 tokio-tungstenite = "0.26"
