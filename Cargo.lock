@@ -1877,7 +1877,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -1917,7 +1917,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-billing"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "axum",
  "hmac 0.12.1",
@@ -1936,7 +1936,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-broadcast"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "axum",
  "futures-util",
@@ -1951,7 +1951,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-browser"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "futures-util",
@@ -1962,7 +1962,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-cache"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "rustvel-core",
  "rustvel-redis",
@@ -1974,7 +1974,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-cli"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "dialoguer",
  "rustvel-core",
@@ -1985,7 +1985,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "dotenvy",
  "serde",
@@ -1997,7 +1997,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-crypto"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
@@ -2011,7 +2011,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-db"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "rustvel-core",
  "rustvel-crypto",
@@ -2024,7 +2024,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-events"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "rustvel-core",
  "rustvel-db",
@@ -2036,7 +2036,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-http"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "axum",
  "bytes",
@@ -2057,7 +2057,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-macros"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2066,7 +2066,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-mail"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "axum",
  "base64 0.22.1",
@@ -2086,7 +2086,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-queue"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "reqwest",
  "rustvel-cache",
@@ -2102,7 +2102,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-redis"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "redis",
  "rustvel-core",
@@ -2111,7 +2111,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-routing"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "axum",
  "rustvel-http",
@@ -2122,7 +2122,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-schedule"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "chrono",
  "chrono-tz",
@@ -2132,7 +2132,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-search"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "axum",
  "reqwest",
@@ -2146,7 +2146,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-social"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "reqwest",
@@ -2162,7 +2162,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-storage"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "hmac 0.12.1",
  "reqwest",
@@ -2174,7 +2174,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-validate"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "regex",
  "serde",
@@ -2183,7 +2183,7 @@ dependencies = [
 
 [[package]]
 name = "rustvel-view"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "minijinja",
  "regex",
