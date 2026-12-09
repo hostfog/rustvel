@@ -1,0 +1,3 @@
+# Server-side rendering: `npm run build`, `npm run ssr`, then INERTIA_SSR=true.
+ssr = "${INERTIA_SSR:false}"
+ssr_url = "${INERTIA_SSR_URL:http://127.0.0.1:13714}"

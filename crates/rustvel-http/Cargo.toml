@@ -1,0 +1,29 @@
+[package]
+name = "rustvel-http"
+description = "Requests, responses and errors for Rustvel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+axum.workspace = true
+bytes.workspace = true
+futures-util.workspace = true
+multer.workspace = true
+rustvel-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_urlencoded.workspace = true
+tracing.workspace = true
+
+rustvel-crypto.workspace = true
+rustvel-db.workspace = true
+rustvel-redis.workspace = true
+rustvel-storage.workspace = true
+rustvel-validate.workspace = true
+tokio.workspace = true

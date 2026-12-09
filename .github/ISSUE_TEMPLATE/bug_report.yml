@@ -1,0 +1,37 @@
+name: Bug report
+description: Something doesn't work as documented
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Rustvel version
+      description: Output of `rustvel --version`
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Rust version and operating system
+      placeholder: rustc 1.82, Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      options: [SQLite, Postgres, MySQL, Not related]
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The smallest code that shows it, starting from a new `rustvel new` app.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+      description: Include the full error message.
+    validations:
+      required: true

@@ -1,0 +1,17 @@
+[package]
+name = "rustvel-schedule"
+description = "Task scheduling for Rustvel: cron expressions and friendly frequencies"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+chrono.workspace = true
+chrono-tz.workspace = true
+rustvel-core.workspace = true
+tracing.workspace = true

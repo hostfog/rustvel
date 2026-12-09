@@ -1,0 +1,21 @@
+[package]
+name = "rustvel-events"
+description = "Events and listeners for Rustvel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+rustvel-queue.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde.workspace = true
+rustvel-core.workspace = true
+rustvel-db.workspace = true

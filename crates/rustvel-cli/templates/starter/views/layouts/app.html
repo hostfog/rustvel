@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ config('app.locale') or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}{{ config('app.name') }}{% endblock %}</title>
+  <link rel="icon" href="{{ asset('favicon.svg') }}">
+  <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+  <script src="{{ asset('js/rustvel-live.js') }}" defer></script>
+  @vite("resources/js/app.js")
+  @stack("head")
+</head>
+<body>
+  <header>
+    <a class="brand" href="{{ route('home') }}">{{ config('app.name') }}</a>
+    <nav>
+      {% if auth_check() %}
+        <a href="{{ route('dashboard') }}">Dashboard</a>
+        <form method="post" action="{{ route('logout') }}">{{ csrf_field() }}<button class="link">Sign out</button></form>
+      {% else %}
+        <a href="{{ route('login') }}">Sign in</a>
+        <a class="button" href="{{ route('register') }}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% if session('status') %}<p class="status">{{ session('status') }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  @stack("scripts")
+</body>
+</html>

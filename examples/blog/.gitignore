@@ -1,0 +1,8 @@
+/target
+.env
+/database/*.sqlite
+/storage/*
+!/storage/.gitkeep
+/node_modules
+/public/hot
+/public/build

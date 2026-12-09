@@ -1,0 +1,4 @@
+# The Stripe price id of each plan (price_...), from the Stripe dashboard. A plan with no id can't be bought yet.
+starter_price = "${STRIPE_STARTER_PRICE:}"
+team_price = "${STRIPE_TEAM_PRICE:}"
+business_price = "${STRIPE_BUSINESS_PRICE:}"

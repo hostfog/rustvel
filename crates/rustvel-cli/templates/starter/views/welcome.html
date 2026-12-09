@@ -1,0 +1,8 @@
+{% extends "layouts/app.html" %}
+{% block content %}
+<section class="hero">
+  <h1>{{ config('app.name') }}</h1>
+  <p>Your Rustvel app is running. Edit <code>routes/web.rs</code> to begin.</p>
+  {% if user %}<p>Signed in as {{ user.name }}.</p>{% endif %}
+</section>
+{% endblock %}

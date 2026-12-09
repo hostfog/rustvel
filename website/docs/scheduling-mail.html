@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduling, mail and notifications · Rustvel docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b0a);--ink:light-dark(#16130f,#f4f1ec);--soft:light-dark(#5d5750,#a39c93);--line:light-dark(#e9e5e0,#2a2622);--tint:light-dark(#faf8f6,#15130f);--acc:#ea5420;--acc-ink:light-dark(#c2410c,#ff7a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc-ink)}
+header{position:sticky;top:0;z-index:2;display:flex;gap:20px;align-items:center;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+header a{color:var(--ink);text-decoration:none}
+.logo{font-weight:700;font-size:19px;display:flex;gap:9px;align-items:center}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow:auto;padding:24px 16px 40px max(4vw,16px);border-right:1px solid var(--line)}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink);background:var(--tint)}
+nav a.on{color:var(--ink);background:var(--tint);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+main{padding:32px max(4vw,16px) 80px;max-width:860px}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 20px}
+h2{font-size:24px;letter-spacing:-.02em;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 8px}
+code{font:14px "JetBrains Mono",monospace;background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#14110e;color:#ece6de;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.6}
+pre code{background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;font-weight:600}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:12px 16px}nav a{padding:4px 8px;font-size:14px}}
+</style>
+<header><a class="logo" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ea5420"/><path d="M9 23V9h7.2c3.2 0 5 1.7 5 4.3 0 2-1.1 3.4-3 3.9L22.6 23h-3.7l-3.9-5.5h-2.6V23zm3.4-8.3h3.6c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-3.6z" fill="#fff"/></svg>Rustvel</a><a href="installation.html">Docs</a><a href="https://github.com/hostfog/rustvel">GitHub</a></header>
+<div class="layout"><nav><a href="installation.html">Installation</a><a href="structure.html">Directory structure</a><a href="configuration.html">Configuration</a><a href="routing.html">Routing</a><a href="middleware.html">Middleware</a><a href="controllers.html">Controllers</a><a href="requests-responses.html">Requests and responses</a><a href="validation.html">Validation</a><a href="views.html">Views</a><a href="sessions-cookies-csrf.html">Sessions, cookies and CSRF</a><a href="database.html">Database and query builder</a><a href="models.html">Models</a><a href="migrations.html">Migrations and seeding</a><a href="authentication.html">Authentication</a><a href="cache-events-queues.html">Cache, events and queues</a><a href="scheduling-mail.html" class=on>Scheduling, mail and notifications</a><a href="storage-lang-limits.html">Storage, translations, rate limits and maintenance</a><a href="testing-console.html">Testing and the console</a><a href="deployment.html">Deployment</a><a href="uploads.html">File uploads</a><a href="redis.html">Redis</a><a href="broadcasting.html">WebSockets and broadcasting</a><a href="cors.html">CORS</a><a href="authorization.html">Authorization</a><a href="api-resources.html">API resources</a><a href="frontend.html">Frontend and Vite</a><a href="react.html">React, Vue and live starter kits</a><a href="social.html">Social sign-in</a><a href="billing.html">Billing with Stripe</a><a href="search.html">Search</a><a href="dashboards.html">Queue dashboard and inspector</a><a href="admin.html">Admin panel</a><a href="deploy.html">Deploying with rustvel deploy</a><a href="feature-flags.html">Feature flags</a><a href="oauth-server.html">OAuth server</a><a href="live.html">Live components</a></nav><main><h1>Scheduling, mail and notifications</h1>
+<h2>Scheduling</h2>
+<p>In <code>routes/console.rs</code>:</p>
+<pre><code class="language-rust">schedule::command(&quot;queue:work --once&quot;).every_minute();
+schedule::command(&quot;report:send&quot;).daily_at(&quot;09:00&quot;).weekdays();
+schedule::call(&quot;prune old sessions&quot;, || async { prune().await }).hourly().without_overlapping();
+schedule::call(&quot;backup&quot;, backup).cron(&quot;30 2 * * 0&quot;);
+</code></pre>
+<p>Times follow <code>app.timezone</code> (UTC unless set), or a task's own zone, summer time included:</p>
+<pre><code class="language-rust">schedule::command(&quot;report:send&quot;).daily_at(&quot;09:00&quot;).timezone(&quot;Europe/London&quot;);
+</code></pre>
+<p>Frequencies: <code>every_minute</code>, <code>every_five_minutes</code>, <code>every_ten_minutes</code>, <code>every_fifteen_minutes</code>, <code>every_thirty_minutes</code>, <code>hourly</code>, <code>hourly_at(17)</code>, <code>daily</code>, <code>daily_at("13:00")</code>, <code>twice_daily(1, 13)</code>, <code>weekly</code>, <code>weekly_on(1, "08:00")</code>, <code>monthly</code>, <code>monthly_on(4, "15:00")</code>, <code>weekdays</code>, <code>weekends</code>, <code>cron("...")</code>, <code>timezone("...")</code>.</p>
+<p>On the server, one cron line runs whatever is due:</p>
+<pre><code class="language-text">* * * * * cd /var/www/blog &amp;&amp; ./blog schedule:run &gt;&gt; /dev/null 2&gt;&amp;1
+</code></pre>
+<p>Or keep <code>rustvel schedule:work</code> running. <code>rustvel schedule:list</code> shows the tasks. Commands run as their own process; <code>without_overlapping</code> skips a run while the last is still going.</p>
+<h2>Mail</h2>
+<p><code>config/mail.toml</code> sets the mailer: <code>smtp</code>, <code>log</code> (writes mail to the log, the default) or <code>array</code> (kept in memory for tests).</p>
+<pre><code class="language-sh">rustvel make:mail OrderShipped
+</code></pre>
+<pre><code class="language-rust">pub struct OrderShipped { pub order: Order }
+
+impl Mailable for OrderShipped {
+    fn build(&amp;self) -&gt; Message {
+        Message::new()
+            .subject(format!(&quot;Order {} is on its way&quot;, self.order.id))
+            .html(rustvel::view::render(&quot;emails.shipped&quot;, context! { order =&gt; self.order }).unwrap_or_default())
+            .text(&quot;Your order is on its way.&quot;)
+    }
+}
+
+mail::to(&amp;user.email).cc(&quot;orders@example.com&quot;).send(&amp;OrderShipped { order }).await?;
+</code></pre>
+<p>To send mail without making the request wait, send it from a queued job.</p>
+<h2>Notifications</h2>
+<p>One message, several channels:</p>
+<pre><code class="language-rust">pub struct InvoicePaid { pub amount: i64 }
+
+impl mail::Notification for InvoicePaid {
+    fn via(&amp;self) -&gt; Vec&lt;mail::Channel&gt; {
+        vec![mail::Channel::Mail, mail::Channel::Database]
+    }
+    fn to_mail(&amp;self) -&gt; Option&lt;Message&gt; {
+        Some(Message::new().subject(&quot;Invoice paid&quot;).text(format!(&quot;We received £{}.&quot;, self.amount / 100)))
+    }
+    fn to_database(&amp;self) -&gt; Option&lt;Value&gt; {
+        Some(json_value!({ &quot;amount&quot;: self.amount }))
+    }
+}
+
+mail::notify(&amp;user, &amp;InvoicePaid { amount: 5000 }).await?;
+</code></pre>
+<p>The user model implements <code>mail::Notifiable</code> (the starter's does). Database notifications go in the <code>notifications</code> table, for an in-app list.</p>
+<h2>Mail services</h2>
+<p>Besides SMTP, mail can go through Mailgun, Postmark or Amazon SES over their HTTP APIs:</p>
+<pre><code class="language-toml"># config/mail.toml
+mailer = &quot;postmark&quot;
+
+[postmark]
+token = &quot;${POSTMARK_TOKEN:}&quot;
+
+[mailgun]
+domain = &quot;${MAILGUN_DOMAIN:}&quot;
+secret = &quot;${MAILGUN_SECRET:}&quot;
+endpoint = &quot;api.mailgun.net&quot;        # api.eu.mailgun.net in the EU
+
+[ses]
+key = &quot;${AWS_ACCESS_KEY_ID:}&quot;
+secret = &quot;${AWS_SECRET_ACCESS_KEY:}&quot;
+region = &quot;eu-west-2&quot;
+</code></pre>
+<h2>Markdown mail and attachments</h2>
+<pre><code class="language-rust">Message::new()
+    .subject(&quot;Your invoice&quot;)
+    .markdown(&quot;# Thanks, Param\n\nYour invoice is attached.\n\n[View it online](https://example.com/i/7 \&quot;button\&quot;)&quot;)
+    .attach(&quot;invoice.pdf&quot;, pdf_bytes)
+</code></pre>
+<p>Markdown becomes a clean HTML layout (with the app's name), and stays as the plain-text part. A link titled
+<code>"button"</code> is drawn as a button. <code>attach_as(name, content_type, bytes)</code> sets the type yourself.</p>
+<p><code>mail::to(&amp;user.email).queue(&amp;mail).await?</code> sends it from the queue.</p>
+<h2>Notification channels</h2>
+<pre><code class="language-rust">impl Notification for InvoicePaid {
+    fn via(&amp;self) -&gt; Vec&lt;Channel&gt; {
+        vec![Channel::Mail, Channel::Database, Channel::Sms, Channel::Slack, Channel::Broadcast]
+    }
+    fn to_sms(&amp;self) -&gt; Option&lt;Sms&gt; { Some(Sms::new(format!(&quot;Invoice {} paid&quot;, self.id))) }
+    fn to_slack(&amp;self) -&gt; Option&lt;Slack&gt; { Some(Slack::new(format!(&quot;Invoice *{}* paid&quot;, self.id)).icon(&quot;:moneybag:&quot;)) }
+}
+
+impl Notifiable for User {
+    fn notification_id(&amp;self) -&gt; i64 { self.id }
+    fn route_mail(&amp;self) -&gt; Option&lt;String&gt; { Some(self.email.clone()) }
+    fn route_sms(&amp;self) -&gt; Option&lt;String&gt; { self.phone.clone() }                  // +447700900123
+    fn route_slack(&amp;self) -&gt; Option&lt;String&gt; { self.slack_webhook.clone() }
+}
+</code></pre>
+<p>Text messages use <code>services.sms</code>: <code>twilio</code> or <code>vonage</code> (settings in <code>config/services.toml</code>), <code>log</code>, or <code>array</code> for
+tests (<code>mail::sent_sms()</code>). Broadcast notifications go to the private channel <code>users.&lt;id&gt;</code> as a
+<code>notification</code> event.</p>
+<h2>Reading notifications</h2>
+<pre><code class="language-rust">let unread = mail::unread_notifications(&amp;user).await?;
+mail::mark_as_read(&amp;user, unread[0].id).await?;
+mail::mark_all_as_read(&amp;user).await?;
+let all = mail::notifications(&amp;user).await?;          // newest first, with `is_read()`
+</code></pre>
+<h2>Resend</h2>
+<pre><code class="language-toml">mailer = &quot;resend&quot;
+
+[resend]
+key = &quot;${RESEND_KEY:}&quot;
+</code></pre><div class="pager"><a href="cache-events-queues.html">← Cache, events and queues</a><a href="storage-lang-limits.html">Storage, translations, rate limits and maintenance →</a></div></main></div>
+</html>

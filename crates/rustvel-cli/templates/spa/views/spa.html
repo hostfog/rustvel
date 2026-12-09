@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ config('app.locale') or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ config('app.name') }}</title>
+  <link rel="icon" href="{{ asset('favicon.svg') }}">
+  {# Sets dark mode before the page paints, so it doesn't flash. #}
+  <script>try{if(localStorage.theme==="dark"||(!localStorage.theme&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
+  @vite("resources/js/app.tsx")
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>

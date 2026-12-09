@@ -1,0 +1,7 @@
+paths = ["/api/*"]
+allowed_origins = []                  # sites allowed to call /api from a browser: ["https://app.example.com"]
+allowed_methods = ["*"]
+allowed_headers = ["*"]
+exposed_headers = []
+max_age = 0
+supports_credentials = false

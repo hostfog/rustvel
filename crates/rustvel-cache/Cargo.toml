@@ -1,0 +1,19 @@
+[package]
+name = "rustvel-cache"
+description = "Cache for Rustvel: memory and file stores, remember, locks and counters"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+rustvel-core.workspace = true
+rustvel-redis.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true

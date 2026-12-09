@@ -1,0 +1,9 @@
+driver = "${QUEUE_DRIVER:sync}"   # sync, database, redis or sqs
+retry_after = 90                   # seconds before a stuck job is tried again
+dashboard_queues = ["default"]     # shown at /rustvel/queues with App::queue_dashboard()
+
+[sqs]
+key = "${AWS_ACCESS_KEY_ID:}"
+secret = "${AWS_SECRET_ACCESS_KEY:}"
+region = "${AWS_DEFAULT_REGION:us-east-1}"
+prefix = "${SQS_PREFIX:}"          # https://sqs.<region>.amazonaws.com/<account id>

@@ -1,0 +1,21 @@
+mailer = "${MAIL_MAILER:log}"     # smtp, mailgun, postmark, ses, log or array
+host = "${MAIL_HOST:127.0.0.1}"
+port = "${MAIL_PORT:587}"
+username = "${MAIL_USERNAME:}"
+password = "${MAIL_PASSWORD:}"
+encryption = "starttls"           # starttls, tls or none
+from_address = "${MAIL_FROM_ADDRESS:hello@example.com}"
+from_name = "${APP_NAME:__NAME__}"
+
+[mailgun]
+domain = "${MAILGUN_DOMAIN:}"
+secret = "${MAILGUN_SECRET:}"
+endpoint = "${MAILGUN_ENDPOINT:api.mailgun.net}"
+
+[postmark]
+token = "${POSTMARK_TOKEN:}"
+
+[ses]
+key = "${AWS_ACCESS_KEY_ID:}"
+secret = "${AWS_SECRET_ACCESS_KEY:}"
+region = "${AWS_DEFAULT_REGION:us-east-1}"

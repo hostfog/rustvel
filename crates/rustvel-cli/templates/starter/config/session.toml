@@ -1,0 +1,5 @@
+driver = "${SESSION_DRIVER:file}"   # file, cookie, redis or memory
+lifetime = 120                        # minutes
+cookie = "__CRATE___session"
+# secure = true                      # on by default when APP_ENV=production; set false for plain HTTP
+csrf_except = []                      # paths without CSRF checks, for webhooks: ["/webhooks/*"]

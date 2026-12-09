@@ -1,0 +1,20 @@
+[package]
+name = "rustvel-routing"
+description = "Routes for Rustvel: route::get, groups, resources and named URLs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+axum.workspace = true
+rustvel-http.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true
+tower.workspace = true

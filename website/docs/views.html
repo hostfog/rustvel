@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views · Rustvel docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b0a);--ink:light-dark(#16130f,#f4f1ec);--soft:light-dark(#5d5750,#a39c93);--line:light-dark(#e9e5e0,#2a2622);--tint:light-dark(#faf8f6,#15130f);--acc:#ea5420;--acc-ink:light-dark(#c2410c,#ff7a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc-ink)}
+header{position:sticky;top:0;z-index:2;display:flex;gap:20px;align-items:center;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+header a{color:var(--ink);text-decoration:none}
+.logo{font-weight:700;font-size:19px;display:flex;gap:9px;align-items:center}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow:auto;padding:24px 16px 40px max(4vw,16px);border-right:1px solid var(--line)}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink);background:var(--tint)}
+nav a.on{color:var(--ink);background:var(--tint);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+main{padding:32px max(4vw,16px) 80px;max-width:860px}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 20px}
+h2{font-size:24px;letter-spacing:-.02em;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 8px}
+code{font:14px "JetBrains Mono",monospace;background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#14110e;color:#ece6de;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.6}
+pre code{background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;font-weight:600}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:12px 16px}nav a{padding:4px 8px;font-size:14px}}
+</style>
+<header><a class="logo" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ea5420"/><path d="M9 23V9h7.2c3.2 0 5 1.7 5 4.3 0 2-1.1 3.4-3 3.9L22.6 23h-3.7l-3.9-5.5h-2.6V23zm3.4-8.3h3.6c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-3.6z" fill="#fff"/></svg>Rustvel</a><a href="installation.html">Docs</a><a href="https://github.com/hostfog/rustvel">GitHub</a></header>
+<div class="layout"><nav><a href="installation.html">Installation</a><a href="structure.html">Directory structure</a><a href="configuration.html">Configuration</a><a href="routing.html">Routing</a><a href="middleware.html">Middleware</a><a href="controllers.html">Controllers</a><a href="requests-responses.html">Requests and responses</a><a href="validation.html">Validation</a><a href="views.html" class=on>Views</a><a href="sessions-cookies-csrf.html">Sessions, cookies and CSRF</a><a href="database.html">Database and query builder</a><a href="models.html">Models</a><a href="migrations.html">Migrations and seeding</a><a href="authentication.html">Authentication</a><a href="cache-events-queues.html">Cache, events and queues</a><a href="scheduling-mail.html">Scheduling, mail and notifications</a><a href="storage-lang-limits.html">Storage, translations, rate limits and maintenance</a><a href="testing-console.html">Testing and the console</a><a href="deployment.html">Deployment</a><a href="uploads.html">File uploads</a><a href="redis.html">Redis</a><a href="broadcasting.html">WebSockets and broadcasting</a><a href="cors.html">CORS</a><a href="authorization.html">Authorization</a><a href="api-resources.html">API resources</a><a href="frontend.html">Frontend and Vite</a><a href="react.html">React, Vue and live starter kits</a><a href="social.html">Social sign-in</a><a href="billing.html">Billing with Stripe</a><a href="search.html">Search</a><a href="dashboards.html">Queue dashboard and inspector</a><a href="admin.html">Admin panel</a><a href="deploy.html">Deploying with rustvel deploy</a><a href="feature-flags.html">Feature flags</a><a href="oauth-server.html">OAuth server</a><a href="live.html">Live components</a></nav><main><h1>Views</h1>
+<p>Views are Jinja templates in <code>views/</code>, with layouts, includes, loops and auto-escaping. <code>posts.index</code> is <code>views/posts/index.html</code>.</p>
+<pre><code class="language-rust">view(&quot;posts.index&quot;, context! { posts, title =&gt; &quot;All posts&quot; })
+</code></pre>
+<pre><code class="language-jinja">{% extends &quot;layouts/app.html&quot; %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+  {% for post in posts.data %}
+    &lt;article&gt;
+      &lt;h2&gt;&lt;a href=&quot;{{ route('posts.show', post.id) }}&quot;&gt;{{ post.title }}&lt;/a&gt;&lt;/h2&gt;
+      {% include &quot;posts/_meta.html&quot; %}
+    &lt;/article&gt;
+  {% else %}
+    &lt;p&gt;No posts yet.&lt;/p&gt;
+  {% endfor %}
+{% endblock %}
+</code></pre>
+<p>Everything printed with <code>{{ }}</code> is escaped. Templates reload on every request while <code>app.debug</code> is on.</p>
+<h2>Helpers in every view</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>csrf_field()</code></td>
+<td>the hidden <code>_token</code> input for a form</td>
+</tr>
+<tr>
+<td><code>csrf_token()</code></td>
+<td>the token itself (for a meta tag)</td>
+</tr>
+<tr>
+<td><code>method_field('PUT')</code></td>
+<td>the hidden <code>_method</code> input</td>
+</tr>
+<tr>
+<td><code>old('title', 'default')</code></td>
+<td>the value from the form that failed validation</td>
+</tr>
+<tr>
+<td><code>error('title')</code>, <code>errors()</code></td>
+<td>validation messages</td>
+</tr>
+<tr>
+<td><code>session('status')</code></td>
+<td>a session or flash value</td>
+</tr>
+<tr>
+<td><code>route('posts.show', id)</code></td>
+<td>a named route's URL</td>
+</tr>
+<tr>
+<td><code>url('/path')</code>, <code>asset('css/app.css')</code></td>
+<td>full and asset URLs</td>
+</tr>
+<tr>
+<td><code>config('app.name')</code></td>
+<td>a config value</td>
+</tr>
+<tr>
+<td><code>__('auth.failed')</code></td>
+<td>a translation</td>
+</tr>
+<tr>
+<td><code>auth_check()</code>, <code>auth_id()</code></td>
+<td>whether someone is signed in, and who</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Sharing data and adding helpers</h2>
+<p>At boot:</p>
+<pre><code class="language-rust">rustvel::view::share(&quot;company&quot;, &quot;HostFog Ltd&quot;);
+rustvel::view::function(&quot;money&quot;, |args| {
+    let pence = args.first().and_then(|v| i64::try_from(v.clone()).ok()).unwrap_or(0);
+    format!(&quot;£{}.{:02}&quot;, pence / 100, pence % 100).into()
+});
+</code></pre>
+<h2>Rendering to text</h2>
+<p>For mail bodies: <code>rustvel::view::render("emails.welcome", context! { name })?</code>. Files ending <code>.txt</code> aren't HTML-escaped.</p>
+<h2>Components and slots</h2>
+<p>A component is a template in <code>views/components/</code>. Use it with an <code>&lt;x-...&gt;</code> tag:</p>
+<pre><code class="language-html">&lt;!-- views/components/alert.html --&gt;
+&lt;div class=&quot;alert alert-{{ type }}&quot; {{ attributes }}&gt;
+  {% if title %}&lt;strong&gt;{{ title }}&lt;/strong&gt;{% endif %}
+  {{ slot }}
+&lt;/div&gt;
+</code></pre>
+<pre><code class="language-html">&lt;x-alert type=&quot;error&quot; :count=&quot;errors|length&quot;&gt;
+  &lt;x-slot:title&gt;Something went wrong&lt;/x-slot&gt;
+  Please check the form.
+&lt;/x-alert&gt;
+
+&lt;x-avatar :user=&quot;user&quot; /&gt;
+</code></pre>
+<ul>
+<li><code>name="text"</code> passes text; <code>:name="expression"</code> passes a value from the template (<code>:user="user"</code>).</li>
+<li>An attribute with no value is <code>true</code>: <code>&lt;x-button disabled&gt;</code>.</li>
+<li>The body is <code>slot</code>; <code>&lt;x-slot:name&gt;</code> fills a named slot.</li>
+<li><code>attributes</code> holds every text attribute, ready to put on a tag.</li>
+<li>A component only sees what it's given. <code>rustvel make:component Alert</code> writes one.</li>
+</ul>
+<h2>Stacks</h2>
+<p>Push from any template, and the stack fills in where the layout asks for it, even above the push:</p>
+<pre><code class="language-html">&lt;!-- views/layouts/app.html --&gt;
+&lt;head&gt;@stack(&quot;head&quot;)&lt;/head&gt;
+&lt;body&gt;{% block content %}{% endblock %} @stack(&quot;scripts&quot;)&lt;/body&gt;
+
+&lt;!-- a page --&gt;
+@push(&quot;scripts&quot;)&lt;script src=&quot;/js/chart.js&quot;&gt;&lt;/script&gt;@endpush
+</code></pre>
+<h2>Template shorthand</h2>
+<p>Templates can use these alongside Jinja:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Shorthand</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@csrf</code></td>
+<td>the hidden CSRF field</td>
+</tr>
+<tr>
+<td><code>@method("PUT")</code></td>
+<td>the hidden method field</td>
+</tr>
+<tr>
+<td><code>@can("update-post", post)</code> … <code>@endcan</code></td>
+<td>shows the inside when the gate allows (<code>@cannot</code> for the reverse)</td>
+</tr>
+<tr>
+<td><code>@auth</code> … <code>@endauth</code>, <code>@guest</code> … <code>@endguest</code></td>
+<td>for signed-in users, or guests</td>
+</tr>
+<tr>
+<td><code>@error("title")</code> … <code>@enderror</code></td>
+<td>when the field has an error, with it in <code>message</code></td>
+</tr>
+<tr>
+<td><code>@push("x")</code> … <code>@endpush</code>, <code>@stack("x")</code></td>
+<td>stacks</td>
+</tr>
+<tr>
+<td><code>@vite("resources/js/app.js")</code></td>
+<td>Vite's tags (see <a href="frontend.html">Frontend</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>@can</code> and <code>can(...)</code> check the gate while the page renders, which needs the multi-threaded runtime: <code>App::start</code>
+uses it, and tests should use <code>#[tokio::test(flavor = "multi_thread")]</code>.</p>
+<h2>Control flow shorthand</h2>
+<p>Loops, conditions and layouts can be written with <code>@</code> shorthand too. <code>$</code> and <code>-&gt;</code> are understood:</p>
+<pre><code class="language-html">@extends('layouts.app')
+
+@section('title', 'Posts')
+
+@section('content')
+  @forelse($posts as $post)
+    &lt;h2&gt;{{ $post-&gt;title }}&lt;/h2&gt;
+    @if($post-&gt;published &amp;&amp; !$post-&gt;pinned) &lt;small&gt;published&lt;/small&gt; @endif
+  @empty
+    &lt;p&gt;No posts yet.&lt;/p&gt;
+  @endforelse
+
+  @foreach($settings as $key =&gt; $value) {{ $key }}: {{ $value }} @endforeach
+  @include('partials.footer')
+  {!! $post-&gt;html !!}
+@endsection
+</code></pre>
+<p><code>@yield('title', 'Default')</code>, <code>@unless</code>, <code>@isset</code>, <code>@empty($x)</code>, <code>@json($data)</code>, <code>@lang('messages.hi')</code>,
+<code>@checked($on)</code>, <code>@selected($on)</code> and <code>@disabled($on)</code> work the same way. <code>{!! !!}</code> prints without escaping:
+only use it for HTML you trust.</p><div class="pager"><a href="validation.html">← Validation</a><a href="sessions-cookies-csrf.html">Sessions, cookies and CSRF →</a></div></main></div>
+</html>

@@ -1,0 +1,23 @@
+[package]
+name = "rustvel-social"
+description = "Sign in with Google, GitHub and other OAuth providers, for Rustvel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+base64.workspace = true
+reqwest.workspace = true
+rustvel-core.workspace = true
+rustvel-crypto.workspace = true
+rustvel-http.workspace = true
+rustvel-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tracing.workspace = true

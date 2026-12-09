@@ -1,0 +1,5 @@
+{# A component: <x-card title="Hello">…</x-card>. Attributes arrive as variables, the body as `slot`. #}
+<section class="card" {{ attributes }}>
+  {% if title %}<h1>{{ title }}</h1>{% endif %}
+  {{ slot }}
+</section>
