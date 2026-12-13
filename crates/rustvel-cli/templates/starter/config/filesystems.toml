@@ -1,0 +1,11 @@
+default = "local"   # local, public, or a disk below
+
+# [disks.s3]
+# driver = "s3"
+# key = "${AWS_ACCESS_KEY_ID:}"
+# secret = "${AWS_SECRET_ACCESS_KEY:}"
+# region = "${AWS_DEFAULT_REGION:us-east-1}"
+# bucket = "${AWS_BUCKET:}"
+# endpoint = "${AWS_ENDPOINT:}"   # empty for AWS; set for Cloudflare R2, MinIO, DigitalOcean Spaces
+# url = "${AWS_URL:}"             # public base URL, if the bucket is public
+# path_style = false              # true for MinIO

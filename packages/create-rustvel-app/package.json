@@ -1,0 +1,32 @@
+{
+  "name": "create-rustvel-app",
+  "version": "1.0.0",
+  "description": "Make a new Rustvel app: npx create-rustvel-app@latest my-app",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-rustvel-app": "index.js"
+  },
+  "files": [
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "keywords": [
+    "rustvel",
+    "rust",
+    "web",
+    "framework",
+    "create"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hostfog/rustvel.git",
+    "directory": "packages/create-rustvel-app"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "homepage": "https://rustvel.com"
+}

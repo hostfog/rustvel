@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or help
+    url: https://github.com/hostfog/rustvel/discussions
+    about: Ask here, not in an issue.
+  - name: Security problem
+    url: https://github.com/hostfog/rustvel/security/advisories/new
+    about: Report it privately.

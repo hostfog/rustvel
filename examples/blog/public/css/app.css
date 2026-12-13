@@ -1,0 +1,22 @@
+:root { color-scheme: light dark; --bg: light-dark(#fafaf9, #161412); --ink: light-dark(#1c1917, #f5f5f4); --soft: light-dark(#6b645c, #a8a29e); --line: light-dark(#e7e5e4, #2e2a27); --accent: #ea5420; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px max(5vw, 16px); border-bottom: 1px solid var(--line); }
+header nav { display: flex; gap: 16px; align-items: center; }
+header form { margin: 0; }
+a { color: inherit; }
+.brand { font-weight: 700; text-decoration: none; }
+main { max-width: 720px; margin: 0 auto; padding: 40px max(5vw, 16px); }
+.hero h1 { font-size: 44px; letter-spacing: -0.02em; margin: 0 0 8px; }
+.card { display: grid; gap: 14px; max-width: 420px; margin: 0 auto; padding: 28px; border: 1px solid var(--line); border-radius: 12px; }
+.card h1 { margin: 0; font-size: 26px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+input { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; }
+button, .button { font: inherit; font-weight: 600; padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; text-decoration: none; }
+button.link { background: none; color: inherit; padding: 0; font-weight: 400; text-decoration: underline; }
+.error { color: #dc2626; margin: -6px 0 0; font-size: 14px; }
+.status { padding: 12px 16px; border-radius: 8px; background: color-mix(in srgb, #16a34a 14%, transparent); }
+.muted { color: var(--soft); font-size: 14px; }
+code { font-size: 14px; padding: 2px 6px; border-radius: 4px; background: color-mix(in srgb, var(--soft) 18%, transparent); }
+label.check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+label.check input { width: auto; }

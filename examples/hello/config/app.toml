@@ -1,0 +1,7 @@
+name = "${APP_NAME:Hello}"
+key = "${APP_KEY:}"
+debug = "${APP_DEBUG:false}"
+host = "127.0.0.1"
+port = "${APP_PORT:8000}"
+log = "info"
+api_token = "${API_TOKEN:}"

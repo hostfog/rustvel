@@ -1,0 +1,23 @@
+[package]
+name = "rustvel-queue"
+description = "Queued jobs for Rustvel: sync, database, Redis and SQS drivers, chains, batches and rate limits"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+rustvel-core.workspace = true
+rustvel-cache.workspace = true
+rustvel-db.workspace = true
+rustvel-redis.workspace = true
+rustvel-storage.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true

@@ -1,0 +1,21 @@
+[package]
+name = "rustvel-view"
+description = "Templates for Rustvel: layouts, includes, auto-escaping, csrf, old input and errors"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+minijinja.workspace = true
+regex.workspace = true
+rustvel-core.workspace = true
+rustvel-http.workspace = true
+rustvel-routing.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true

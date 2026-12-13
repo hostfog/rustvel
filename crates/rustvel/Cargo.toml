@@ -1,0 +1,50 @@
+[package]
+name = "rustvel"
+description = "A batteries-included web framework for Rust"
+keywords = ["web", "framework", "http", "axum"]
+categories = ["web-programming::http-server"]
+readme = "../../README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+axum.workspace = true
+rustvel-broadcast.workspace = true
+reqwest.workspace = true
+rustvel-cache.workspace = true
+rustvel-core.workspace = true
+rustvel-crypto.workspace = true
+rustvel-db.workspace = true
+rustvel-events.workspace = true
+rustvel-http.workspace = true
+rustvel-macros.workspace = true
+rustvel-mail.workspace = true
+rustvel-queue.workspace = true
+rustvel-routing.workspace = true
+rustvel-redis.workspace = true
+rustvel-schedule.workspace = true
+rustvel-storage.workspace = true
+base64.workspace = true
+sha2.workspace = true
+rustvel-social.workspace = true
+rustvel-billing.workspace = true
+rustvel-search.workspace = true
+rustvel-validate.workspace = true
+rustvel-view.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_urlencoded.workspace = true
+tokio.workspace = true
+toml.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio-tungstenite.workspace = true
+rustvel-browser.workspace = true
+futures-util.workspace = true

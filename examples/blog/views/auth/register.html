@@ -1,0 +1,26 @@
+{% extends "layouts/app.html" %}
+{% block title %}Create an account · {{ config('app.name') }}{% endblock %}
+{% block content %}
+<form class="card" method="post" action="{{ route('register') }}">
+  <h1>Create an account</h1>
+  {{ csrf_field() }}
+  <label>Name
+    <input type="text" name="name" value="{{ old('name') }}" required>
+  </label>
+  {% if error('name') %}<p class="error">{{ error('name') }}</p>{% endif %}
+  <label>Email
+    <input type="email" name="email" value="{{ old('email') }}" required>
+  </label>
+  {% if error('email') %}<p class="error">{{ error('email') }}</p>{% endif %}
+  <label>Password
+    <input type="password" name="password" required>
+  </label>
+  {% if error('password') %}<p class="error">{{ error('password') }}</p>{% endif %}
+  <label>Confirm password
+    <input type="password" name="password_confirmation" required>
+  </label>
+  {% if error('password_confirmation') %}<p class="error">{{ error('password_confirmation') }}</p>{% endif %}
+  <button>Register</button>
+  <p class="muted">Already registered? <a href="{{ route('login') }}">Sign in</a></p>
+</form>
+{% endblock %}

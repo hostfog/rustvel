@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication · Rustvel docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b0a);--ink:light-dark(#16130f,#f4f1ec);--soft:light-dark(#5d5750,#a39c93);--line:light-dark(#e9e5e0,#2a2622);--tint:light-dark(#faf8f6,#15130f);--acc:#ea5420;--acc-ink:light-dark(#c2410c,#ff7a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc-ink)}
+header{position:sticky;top:0;z-index:2;display:flex;gap:20px;align-items:center;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+header a{color:var(--ink);text-decoration:none}
+.logo{font-weight:700;font-size:19px;display:flex;gap:9px;align-items:center}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow:auto;padding:24px 16px 40px max(4vw,16px);border-right:1px solid var(--line)}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink);background:var(--tint)}
+nav a.on{color:var(--ink);background:var(--tint);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+main{padding:32px max(4vw,16px) 80px;max-width:860px}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 20px}
+h2{font-size:24px;letter-spacing:-.02em;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 8px}
+code{font:14px "JetBrains Mono",monospace;background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#14110e;color:#ece6de;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.6}
+pre code{background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;font-weight:600}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:12px 16px}nav a{padding:4px 8px;font-size:14px}}
+</style>
+<header><a class="logo" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ea5420"/><path d="M9 23V9h7.2c3.2 0 5 1.7 5 4.3 0 2-1.1 3.4-3 3.9L22.6 23h-3.7l-3.9-5.5h-2.6V23zm3.4-8.3h3.6c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-3.6z" fill="#fff"/></svg>Rustvel</a><a href="installation.html">Docs</a><a href="https://github.com/hostfog/rustvel">GitHub</a></header>
+<div class="layout"><nav><a href="installation.html">Installation</a><a href="structure.html">Directory structure</a><a href="configuration.html">Configuration</a><a href="routing.html">Routing</a><a href="middleware.html">Middleware</a><a href="controllers.html">Controllers</a><a href="requests-responses.html">Requests and responses</a><a href="validation.html">Validation</a><a href="views.html">Views</a><a href="sessions-cookies-csrf.html">Sessions, cookies and CSRF</a><a href="database.html">Database and query builder</a><a href="models.html">Models</a><a href="migrations.html">Migrations and seeding</a><a href="authentication.html" class=on>Authentication</a><a href="cache-events-queues.html">Cache, events and queues</a><a href="scheduling-mail.html">Scheduling, mail and notifications</a><a href="storage-lang-limits.html">Storage, translations, rate limits and maintenance</a><a href="testing-console.html">Testing and the console</a><a href="deployment.html">Deployment</a><a href="uploads.html">File uploads</a><a href="redis.html">Redis</a><a href="broadcasting.html">WebSockets and broadcasting</a><a href="cors.html">CORS</a><a href="authorization.html">Authorization</a><a href="api-resources.html">API resources</a><a href="frontend.html">Frontend and Vite</a><a href="react.html">React, Vue and live starter kits</a><a href="social.html">Social sign-in</a><a href="billing.html">Billing with Stripe</a><a href="search.html">Search</a><a href="dashboards.html">Queue dashboard and inspector</a><a href="admin.html">Admin panel</a><a href="deploy.html">Deploying with rustvel deploy</a><a href="feature-flags.html">Feature flags</a><a href="oauth-server.html">OAuth server</a><a href="live.html">Live components</a></nav><main><h1>Authentication</h1>
+<p>The starter app comes with sign-in, registration, sign-out, password reset and API tokens, built on the functions below. They work with any model that has <code>email</code> and <code>password</code> (a bcrypt hash).</p>
+<h2>Signing in</h2>
+<pre><code class="language-rust">match auth::attempt::&lt;User&gt;(&amp;email, &amp;password).await? {
+    Some(user) =&gt; auth::redirect_intended(&quot;/dashboard&quot;),
+    None =&gt; Err(Error::invalid(&quot;email&quot;, __(&quot;auth.failed&quot;, &amp;[]))),
+}
+</code></pre>
+<p><code>attempt</code> checks the password, gives the session a new id (so an id stolen earlier is useless) and remembers the user.</p>
+<pre><code class="language-rust">auth::login(&amp;user);          // sign in without a password check (after registering)
+auth::logout();              // empties the session
+auth::check();               // bool
+auth::id();                  // Option&lt;i64&gt;
+let user: Option&lt;User&gt; = auth::user().await?;
+auth::validate(&amp;user, &quot;password&quot;);   // bool, without signing in
+</code></pre>
+<h2>Remember me</h2>
+<pre><code class="language-rust">if input.remember.unwrap_or(false) {
+    auth::remember(&amp;user).await?;          // signed in for five years, even after the session ends
+}
+auth::logout_everywhere().await?;          // signs out and invalidates the cookie on every device
+</code></pre>
+<p>Needs a <code>remember_token</code> column (<code>t.remember_token()</code>). Only a hash of the token is stored.</p>
+<h2>Email verification</h2>
+<p>The starter sends a link when someone registers, and puts the dashboard behind <code>auth::ensure_verified</code>:</p>
+<pre><code class="language-rust">let link = auth::verification_url(user.id, &amp;user.email);        // signed, valid for 60 minutes
+mail::to(&amp;user.email).send(&amp;VerifyEmailMail { link }).await?;
+
+route::get(&quot;/email/verify/{id}/{hash}&quot;, verify).middleware(signed).name(&quot;verification.verify&quot;);
+route::middleware(auth::ensure_verified).group(|| { ... });    // unverified users go to verification.notice
+
+auth::verify_email(id, hash).await?;       // sets email_verified_at if the hash matches the address
+auth::verified().await?;
+</code></pre>
+<p>Needs an <code>email_verified_at</code> column.</p>
+<h2>Two-factor sign in</h2>
+<p>An authenticator app's six digits after the password, with recovery codes for a lost phone. The React kit has
+the pages; the calls are in <a href="react.html#two-factor-sign-in">the starter kits</a>. <code>auth::check_credentials</code> checks a
+password without signing in, for logins with another step.</p>
+<h2>Passwords</h2>
+<pre><code class="language-rust">let hashed = hash::make(&quot;secret&quot;)?;      // bcrypt, cost from hashing.rounds (12)
+hash::check(&quot;secret&quot;, &amp;hashed);
+hash::needs_rehash(&amp;hashed);
+</code></pre>
+<h2>Protecting routes</h2>
+<pre><code class="language-rust">route::middleware(auth::authenticate).group(|| { /* signed in only */ });
+route::middleware(auth::guest_only).group(|| { /* sign-in and register pages */ });
+</code></pre>
+<p>A guest sent to sign in comes back to the page they asked for after <code>redirect_intended</code>.</p>
+<h2>Password reset</h2>
+<pre><code class="language-rust">let token = auth::passwords::create_token(&amp;email).await?;     // mail a link with it
+auth::passwords::check(&amp;email, &amp;token).await?;
+auth::passwords::reset::&lt;User&gt;(&amp;email, &amp;token, &amp;new_password).await?;   // true if it worked
+</code></pre>
+<p>Tokens are stored hashed and last <code>auth.reset_minutes</code> (60). The starter's forgot-password page answers the same whether or not the email has an account.</p>
+<h2>API tokens</h2>
+<pre><code class="language-rust">let token = auth::create_token(user.id, &quot;iPhone&quot;).await?;   // &quot;12|N3kq...&quot;: show it once
+auth::revoke_tokens(user.id).await?;
+</code></pre>
+<pre><code class="language-rust">route::middleware(auth::token).group(|| {
+    route::get(&quot;/user&quot;, api::user);      // auth::user() works here too
+});
+</code></pre>
+<p>Clients send <code>Authorization: Bearer 12|N3kq...</code>. Only a SHA-256 hash of the token is stored.</p>
+<h2>Rate limiting sign-in</h2>
+<pre><code class="language-rust">route::post(&quot;/login&quot;, login).middleware(throttle(5, 1));
+</code></pre><div class="pager"><a href="migrations.html">← Migrations and seeding</a><a href="cache-events-queues.html">Cache, events and queues →</a></div></main></div>
+</html>

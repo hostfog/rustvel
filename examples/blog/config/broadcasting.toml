@@ -1,0 +1,1 @@
+driver = "${BROADCAST_DRIVER:memory}"   # memory (one server) or redis (every server)

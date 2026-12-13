@@ -1,0 +1,21 @@
+[package]
+name = "rustvel-storage"
+description = "File storage for Rustvel: local disks and S3-compatible buckets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+hmac.workspace = true
+reqwest.workspace = true
+rustvel-core.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+toml.workspace = true

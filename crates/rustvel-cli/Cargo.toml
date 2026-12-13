@@ -1,0 +1,35 @@
+[package]
+name = "rustvel-cli"
+description = "The rustvel command: new projects, generators, and the app's own commands"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[[bin]]
+name = "rustvel"
+path = "src/main.rs"
+
+# `cargo binstall rustvel-cli` downloads the prebuilt binary from the GitHub release instead of compiling it.
+# On Linux it falls back from the -gnu target to the static -musl build, which is the one we publish.
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/rustvel-{ version }-{ target }{ archive-suffix }"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "tgz"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
+
+[package.metadata.binstall.overrides.aarch64-pc-windows-msvc]
+pkg-fmt = "zip"
+
+[dependencies]
+rustvel-crypto.workspace = true
+rustvel-core.workspace = true
+serde.workspace = true
+toml.workspace = true
+dialoguer.workspace = true

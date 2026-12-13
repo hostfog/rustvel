@@ -1,0 +1,9 @@
+{% extends "layouts/app.html" %}
+{% block title %}Dashboard · {{ config('app.name') }}{% endblock %}
+{% block content %}
+<x-card title="Dashboard">
+  <p>Welcome, {{ user.name }}. You're signed in as {{ user.email }}.</p>
+  <h2>Your list</h2>
+  {{ live("todo-list") }}
+</x-card>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "layouts/app.html" %}
+{% block main_class %}wide{% endblock %}
+{% block header %}
+<nav class="start-nav">
+  {% if auth_check() %}
+    <a href="{{ route('dashboard') }}">Dashboard</a>
+  {% else %}
+    <a href="{{ route('login') }}">Sign in</a>
+    <a href="{{ route('register') }}">Register</a>
+  {% endif %}
+</nav>
+{% endblock %}
+{% block content %}
+<div class="start">
+  <div class="start-main">
+    <div class="start-logo"><img src="{{ asset('favicon.svg') }}" alt="">{{ config('app.name') }}</div>
+    <ol>
+      <li>Get started by editing <code>views/welcome.html</code>.</li>
+      <li>Save and see your changes with <code>rustvel dev</code>.</li>
+    </ol>
+    <div class="start-buttons">
+      <a class="button" href="https://rustvel.com/docs/deployment.html">Deploy now</a>
+      <a class="button ghost" href="https://rustvel.com/docs/installation.html">Read our docs</a>
+    </div>
+  </div>
+  <footer class="start-foot">
+    <a href="https://rustvel.com/docs/routing.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5h4.5A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>Learn</a>
+    <a href="https://github.com/hostfog/rustvel/tree/main/examples"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6h12"/></svg>Examples</a>
+    <a href="https://rustvel.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>Go to rustvel.com →</a>
+  </footer>
+</div>
+{% endblock %}

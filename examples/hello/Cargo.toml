@@ -1,0 +1,9 @@
+[package]
+name = "hello"
+description = "A small Rustvel app: pages, a posts resource, an API group and middleware"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+rustvel.workspace = true

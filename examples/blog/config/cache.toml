@@ -1,0 +1,2 @@
+store = "${CACHE_STORE:file}"   # memory, file or redis
+prefix = "blog:"

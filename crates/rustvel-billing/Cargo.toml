@@ -1,0 +1,28 @@
+[package]
+name = "rustvel-billing"
+description = "Stripe Checkout, subscriptions and webhooks for Rustvel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+hmac.workspace = true
+reqwest.workspace = true
+rustvel-core.workspace = true
+rustvel-db.workspace = true
+rustvel-events.workspace = true
+rustvel-http.workspace = true
+rustvel-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+axum.workspace = true
+tokio.workspace = true

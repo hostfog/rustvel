@@ -1,0 +1,13 @@
+name = "${APP_NAME:Blog}"
+env = "${APP_ENV:production}"
+key = "${APP_KEY:}"
+debug = "${APP_DEBUG:false}"
+url = "${APP_URL:http://127.0.0.1:8000}"
+host = "${APP_HOST:127.0.0.1}"
+port = "${APP_PORT:8000}"
+locale = "en"
+fallback_locale = "en"
+log = "info"
+# Set to true behind a proxy (nginx, Hfog Panel) so the client's IP is read from X-Forwarded-For.
+trust_proxy = false
+body_limit = 10485760   # bytes: the largest request, uploads included

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social sign-in · Rustvel docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b0a);--ink:light-dark(#16130f,#f4f1ec);--soft:light-dark(#5d5750,#a39c93);--line:light-dark(#e9e5e0,#2a2622);--tint:light-dark(#faf8f6,#15130f);--acc:#ea5420;--acc-ink:light-dark(#c2410c,#ff7a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc-ink)}
+header{position:sticky;top:0;z-index:2;display:flex;gap:20px;align-items:center;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+header a{color:var(--ink);text-decoration:none}
+.logo{font-weight:700;font-size:19px;display:flex;gap:9px;align-items:center}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow:auto;padding:24px 16px 40px max(4vw,16px);border-right:1px solid var(--line)}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink);background:var(--tint)}
+nav a.on{color:var(--ink);background:var(--tint);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+main{padding:32px max(4vw,16px) 80px;max-width:860px}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 20px}
+h2{font-size:24px;letter-spacing:-.02em;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 8px}
+code{font:14px "JetBrains Mono",monospace;background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#14110e;color:#ece6de;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.6}
+pre code{background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;font-weight:600}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:12px 16px}nav a{padding:4px 8px;font-size:14px}}
+</style>
+<header><a class="logo" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ea5420"/><path d="M9 23V9h7.2c3.2 0 5 1.7 5 4.3 0 2-1.1 3.4-3 3.9L22.6 23h-3.7l-3.9-5.5h-2.6V23zm3.4-8.3h3.6c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-3.6z" fill="#fff"/></svg>Rustvel</a><a href="installation.html">Docs</a><a href="https://github.com/hostfog/rustvel">GitHub</a></header>
+<div class="layout"><nav><a href="installation.html">Installation</a><a href="structure.html">Directory structure</a><a href="configuration.html">Configuration</a><a href="routing.html">Routing</a><a href="middleware.html">Middleware</a><a href="controllers.html">Controllers</a><a href="requests-responses.html">Requests and responses</a><a href="validation.html">Validation</a><a href="views.html">Views</a><a href="sessions-cookies-csrf.html">Sessions, cookies and CSRF</a><a href="database.html">Database and query builder</a><a href="models.html">Models</a><a href="migrations.html">Migrations and seeding</a><a href="authentication.html">Authentication</a><a href="cache-events-queues.html">Cache, events and queues</a><a href="scheduling-mail.html">Scheduling, mail and notifications</a><a href="storage-lang-limits.html">Storage, translations, rate limits and maintenance</a><a href="testing-console.html">Testing and the console</a><a href="deployment.html">Deployment</a><a href="uploads.html">File uploads</a><a href="redis.html">Redis</a><a href="broadcasting.html">WebSockets and broadcasting</a><a href="cors.html">CORS</a><a href="authorization.html">Authorization</a><a href="api-resources.html">API resources</a><a href="frontend.html">Frontend and Vite</a><a href="react.html">React, Vue and live starter kits</a><a href="social.html" class=on>Social sign-in</a><a href="billing.html">Billing with Stripe</a><a href="search.html">Search</a><a href="dashboards.html">Queue dashboard and inspector</a><a href="admin.html">Admin panel</a><a href="deploy.html">Deploying with rustvel deploy</a><a href="feature-flags.html">Feature flags</a><a href="oauth-server.html">OAuth server</a><a href="live.html">Live components</a></nav><main><h1>Social sign-in</h1>
+<p>Sign in with GitHub, Google or any OAuth 2 provider.</p>
+<pre><code class="language-toml"># config/services.toml
+[github]
+client_id = &quot;${GITHUB_CLIENT_ID:}&quot;
+client_secret = &quot;${GITHUB_CLIENT_SECRET:}&quot;
+redirect = &quot;${APP_URL:http://127.0.0.1:8000}/auth/github/callback&quot;
+</code></pre>
+<pre><code class="language-rust">// routes/web.rs
+route::get(&quot;/auth/{provider}/redirect&quot;, |req: Request| async move {
+    social::driver(req.param(&quot;provider&quot;).unwrap_or(&quot;&quot;))?.redirect()
+});
+
+route::get(&quot;/auth/{provider}/callback&quot;, |req: Request| async move {
+    let social = social::driver(req.param(&quot;provider&quot;).unwrap_or(&quot;&quot;))?.user(&amp;req).await?;
+    let email = social.email.clone().ok_or_else(|| Error::new(422, &quot;Your account has no email address.&quot;))?;
+    let user = User::first_or_create(json_value!({ &quot;email&quot;: email, &quot;name&quot;: social.name })).await?;
+    auth::login(&amp;user);
+    redirect(&quot;/dashboard&quot;)
+});
+</code></pre>
+<p>A provider that isn't configured is a 404, so the <code>{provider}</code> route can't be pointed anywhere else.</p>
+<h2>What you get</h2>
+<p><code>SocialUser</code> has <code>id</code>, <code>name</code>, <code>nickname</code>, <code>email</code>, <code>avatar</code>, <code>token</code>, <code>refresh_token</code>, <code>expires_in</code>, and the
+whole profile in <code>raw</code>. For GitHub accounts with a private email, the primary verified address is fetched.</p>
+<h2>Options</h2>
+<pre><code class="language-rust">social::driver(&quot;google&quot;)?.scopes(&amp;[&quot;openid&quot;, &quot;email&quot;]).with(&amp;[(&quot;prompt&quot;, &quot;select_account&quot;)]).redirect()
+social::driver(&quot;github&quot;)?.stateless().user(&amp;req).await?      // no session state check, for APIs
+social::driver(&quot;github&quot;)?.user_from_token(&amp;token).await?     // a token from a mobile app
+</code></pre>
+<h2>Other providers</h2>
+<p>Give the URLs and which profile fields to read:</p>
+<pre><code class="language-toml">[gitlab]
+client_id = &quot;...&quot;
+client_secret = &quot;...&quot;
+redirect = &quot;https://example.com/auth/gitlab/callback&quot;
+authorize_url = &quot;https://gitlab.com/oauth/authorize&quot;
+token_url = &quot;https://gitlab.com/oauth/token&quot;
+user_url = &quot;https://gitlab.com/api/v4/user&quot;
+scopes = &quot;read_user&quot;
+nickname_field = &quot;username&quot;
+avatar_field = &quot;avatar_url&quot;
+</code></pre>
+<h2>Built-in providers</h2>
+<p><code>github</code>, <code>google</code>, <code>facebook</code>, <code>x</code> (or <code>twitter</code>), <code>linkedin</code>, <code>microsoft</code>, <code>gitlab</code>, <code>bitbucket</code> and <code>slack</code> need
+only <code>client_id</code>, <code>client_secret</code> and <code>redirect</code>. X uses PKCE and sends the client secret in the header, as it
+requires; any provider can use PKCE with <code>pkce = "true"</code> in its config, or <code>.with_pkce()</code>.</p><div class="pager"><a href="react.html">← React, Vue and live starter kits</a><a href="billing.html">Billing with Stripe →</a></div></main></div>
+</html>

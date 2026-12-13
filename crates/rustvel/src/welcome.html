@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__NAME__</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ea5420'/%3E%3Cpath d='M9 23V9h7.2c3.2 0 5 1.7 5 4.3 0 2-1.1 3.4-3 3.9L22.6 23h-3.7l-3.9-5.5h-2.6V23zm3.4-8.3h3.6c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-3.6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0a);--ink:light-dark(#171717,#ededed);--faint:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.145));--hover:light-dark(#f2f2f2,#1a1a1a);--solid-hover:light-dark(#383838,#ccc);--code:light-dark(rgba(0,0,0,.05),rgba(255,255,255,.06))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{min-height:100vh;display:grid;grid-template-rows:20px 1fr 20px;align-items:center;justify-items:center;gap:64px;padding:32px 32px 80px}
+main{grid-row-start:2;display:flex;flex-direction:column;gap:32px;align-items:flex-start}
+.logo{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:600;letter-spacing:-.04em}
+ol{margin:0;padding-left:1.1em;font:14px/24px "Geist Mono",ui-monospace,monospace;letter-spacing:-.01em}
+ol li{margin-bottom:8px}
+ol li::marker{color:inherit}
+code{background:var(--code);padding:2px 4px;border-radius:4px;font:600 1em "Geist Mono",ui-monospace,monospace}
+.buttons{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;font-weight:500;font-size:16px;border:1px solid var(--faint);transition:background .2s,border-color .2s}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:transparent}
+.btn.solid:hover{background:var(--solid-hover)}
+.btn:not(.solid):hover{background:var(--hover);border-color:transparent}
+.btn svg{width:20px;height:20px}
+footer{grid-row-start:3;display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:14px}
+footer a{display:flex;align-items:center;gap:8px}
+footer a:hover{text-decoration:underline;text-underline-offset:4px}
+footer svg{width:16px;height:16px;opacity:.8}
+@media(max-width:640px){.page{padding:32px 20px 64px;gap:48px}main{align-items:center}ol{text-align:center;padding-left:0;list-style-position:inside}.buttons{justify-content:center}.btn{height:40px;font-size:14px;padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <div class="logo"><svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ea5420"/><path d="M9 23V9h7.2c3.2 0 5 1.7 5 4.3 0 2-1.1 3.4-3 3.9L22.6 23h-3.7l-3.9-5.5h-2.6V23zm3.4-8.3h3.6c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-3.6z" fill="#fff"/></svg>__NAME__</div>
+    <ol>
+      <li>Get started by editing <code>routes/web.rs</code>.</li>
+      <li>Save and see your changes with <code>rustvel serve --watch</code>.</li>
+    </ol>
+    <div class="buttons">
+      <a class="btn solid" href="https://rustvel.com/docs/deployment.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 23V9h7.2c3.2 0 5 1.7 5 4.3 0 2-1.1 3.4-3 3.9L22.6 23h-3.7l-3.9-5.5h-2.6V23zm3.4-8.3h3.6c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-3.6z" fill="var(--ink)"/></svg>Deploy now</a>
+      <a class="btn" href="https://rustvel.com/docs/installation.html">Read our docs</a>
+    </div>
+  </main>
+  <footer>
+    <a href="https://rustvel.com/docs/routing.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5h4.5A1.5 1.5 0 0 1 8 5v8a1.5 1.5 0 0 0-1.5-1.5H2zM14 3.5H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14z"/></svg>Learn</a>
+    <a href="https://github.com/hostfog/rustvel/tree/main/examples"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6h12"/></svg>Examples</a>
+    <a href="https://rustvel.com"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg>Go to rustvel.com →</a>
+  </footer>
+</div>
+</body>
+</html>

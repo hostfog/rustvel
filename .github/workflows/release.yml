@@ -1,0 +1,294 @@
+name: Release
+
+# Push a tag like v1.0.0 and this publishes Rustvel everywhere people install it from:
+#
+#   crates.io       every crate (cargo add rustvel, cargo install rustvel-cli)       CARGO_REGISTRY_TOKEN
+#   npm             create-rustvel-app (npx, pnpm create, yarn create, bun create)   NPM_TOKEN
+#   GitHub release  prebuilt rustvel binaries (also used by cargo binstall) + the source zip
+#   Homebrew        Formula/rustvel.rb in hostfog/homebrew-tap                       TAP_GITHUB_TOKEN
+#   Scoop           bucket/rustvel.json in hostfog/scoop-bucket                      TAP_GITHUB_TOKEN
+#   winget          a pull request to microsoft/winget-pkgs                          WINGET_GITHUB_TOKEN
+#   AUR             the rustvel-bin package                                          AUR_SSH_PRIVATE_KEY
+#
+# A channel whose secret isn't set is skipped, so a release works before every channel is set up. See PUBLISHING.md.
+#
+# Safe to re-run: what is already published is skipped. crates.io adds brand-new crates slowly (about one every 10
+# minutes after the first few), so the first release of all 22 crates can take a few hours; the job waits. npm and
+# the system package managers wait for crates.io too, because a new app depends on the published crates.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: The tag matches the version in Cargo.toml and package.json
+        id: version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          npm_version=$(node -p "require('./packages/create-rustvel-app/package.json').version")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME doesn't match Cargo.toml's $version"; exit 1; }
+          test "$npm_version" = "$version" || { echo "package.json says $npm_version, Cargo.toml $version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: cargo test --workspace --no-fail-fast
+      - name: Every crate packages and builds on its own (skipped when a re-run finds crates already published)
+        run: |
+          version='${{ steps.version.outputs.version }}'
+          code=$(curl -s -o /dev/null -w "%{http_code}" -A rustvel-release "https://crates.io/api/v1/crates/rustvel-core/$version")
+          if [ "$code" = 404 ]; then cargo publish --workspace --dry-run; else echo "Publishing already started"; fi
+      - name: The package manifests can be written
+        run: |
+          mkdir -p /tmp/sums
+          for t in x86_64-apple-darwin aarch64-apple-darwin x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
+            echo "$(printf '0%.0s' $(seq 64))  rustvel-$version-$t.tar.gz" > "/tmp/sums/rustvel-$version-$t.tar.gz.sha256"
+          done
+          for t in x86_64-pc-windows-msvc aarch64-pc-windows-msvc; do
+            echo "$(printf '0%.0s' $(seq 64))  rustvel-$version-$t.zip" > "/tmp/sums/rustvel-$version-$t.zip.sha256"
+          done
+          python3 tools/package-manifests.py --version "$version" --checksums /tmp/sums --out /tmp/packages
+        env:
+          version: ${{ steps.version.outputs.version }}
+
+  binaries:
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-latest, run: true }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm, run: true }
+          - { target: x86_64-apple-darwin, os: macos-latest, run: false }
+          - { target: aarch64-apple-darwin, os: macos-latest, run: true }
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, run: true }
+          - { target: aarch64-pc-windows-msvc, os: windows-latest, run: false }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - if: contains(matrix.target, 'linux-musl')
+        run: sudo apt-get update -q && sudo apt-get install -y -q musl-tools
+      - run: cargo build --release --locked -p rustvel-cli --target ${{ matrix.target }}
+      - name: Archive with its checksum
+        shell: bash
+        run: |
+          name="rustvel-$version-${{ matrix.target }}"
+          bin="target/${{ matrix.target }}/release/rustvel"
+          mkdir -p stage dist
+          cp LICENSE README.md stage/
+          if [[ "${{ matrix.target }}" == *windows* ]]; then
+            cp "$bin.exe" stage/
+            file="$name.zip"
+            (cd stage && 7z a -tzip -bd "../dist/$file" rustvel.exe LICENSE README.md >/dev/null)
+          else
+            cp "$bin" stage/
+            file="$name.tar.gz"
+            tar -C stage -czf "dist/$file" rustvel LICENSE README.md
+          fi
+          cd dist
+          if command -v sha256sum >/dev/null; then sha256sum "$file"; else shasum -a 256 "$file"; fi > "$file.sha256"
+          cat "$file.sha256"
+        env:
+          version: ${{ needs.check.outputs.version }}
+      - name: The binary runs and reports the release version
+        if: matrix.run
+        shell: bash
+        run: |
+          out=$(stage/rustvel --version)
+          echo "$out"
+          test "$out" = "rustvel $version"
+        env:
+          version: ${{ needs.check.outputs.version }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binaries-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+
+  crates:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Publish the crates, dependencies first
+        run: python3 tools/publish-crates.py
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+
+  npm:
+    needs: [check, crates]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # npm provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Publish create-rustvel-app
+        working-directory: packages/create-rustvel-app
+        run: |
+          npm test
+          if npm view "create-rustvel-app@$(node -p "require('./package.json').version")" version >/dev/null 2>&1; then
+            echo "Already on npm"
+          else
+            npm publish --access public --provenance
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  github-release:
+    needs: [check, binaries]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: binaries-*
+          path: dist
+          merge-multiple: true
+      - name: Build the source zip and one SHA256SUMS file
+        run: |
+          sh tools/release-zip.sh
+          cd dist && cat *.sha256 | sort -k2 > SHA256SUMS && cat SHA256SUMS
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.zip
+            dist/*.tar.gz
+            dist/*.sha256
+            dist/SHA256SUMS
+
+  homebrew-scoop:
+    needs: [check, crates, github-release]
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
+      version: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.TOKEN != ''
+      - name: Write the formula and manifest from the release's checksums
+        if: env.TOKEN != ''
+        run: |
+          gh release download "v$version" --pattern '*.sha256' --dir sums
+          python3 tools/package-manifests.py --version "$version" --checksums sums --out packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Push to hostfog/homebrew-tap and hostfog/scoop-bucket
+        if: env.TOKEN != ''
+        run: |
+          push() {  # repo, file in repo, generated file
+            git clone -q "https://x-access-token:$TOKEN@github.com/$1.git" "repo-$1"
+            mkdir -p "$(dirname "repo-$1/$2")"
+            cp "$3" "repo-$1/$2"
+            cd "repo-$1"
+            git add "$2"
+            if git diff --cached --quiet; then
+              echo "$1 already has rustvel $version"
+            else
+              git -c user.name="rustvel-release" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -q -m "rustvel $version"
+              git push -q
+              echo "Updated $1"
+            fi
+            cd - >/dev/null
+          }
+          push hostfog/homebrew-tap Formula/rustvel.rb packages/homebrew/rustvel.rb
+          push hostfog/scoop-bucket bucket/rustvel.json packages/scoop/rustvel.json
+      - if: env.TOKEN == ''
+        run: echo "::notice::Homebrew and Scoop skipped; set TAP_GITHUB_TOKEN to publish them (see PUBLISHING.md)."
+
+  aur:
+    needs: [check, crates, github-release]
+    runs-on: ubuntu-latest
+    env:
+      KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+      version: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.KEY != ''
+      - name: Write the PKGBUILD from the release's checksums
+        if: env.KEY != ''
+        run: |
+          gh release download "v$version" --pattern '*.sha256' --dir sums
+          python3 tools/package-manifests.py --version "$version" --checksums sums --out packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Push rustvel-bin to the AUR
+        if: env.KEY != ''
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/aur && chmod 600 ~/.ssh/aur
+          ssh-keyscan -t ed25519 aur.archlinux.org >> ~/.ssh/known_hosts 2>/dev/null
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/aur -o IdentitiesOnly=yes"
+          git clone -q ssh://aur@aur.archlinux.org/rustvel-bin.git aur
+          cp packages/aur/PKGBUILD packages/aur/.SRCINFO aur/
+          cd aur
+          git add PKGBUILD .SRCINFO
+          if git diff --cached --quiet; then
+            echo "The AUR already has rustvel-bin $version"
+          else
+            git -c user.name="rustvel-release" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "rustvel-bin $version"
+            git push -q origin HEAD:master
+            echo "Updated rustvel-bin on the AUR"
+          fi
+      - if: env.KEY == ''
+        run: echo "::notice::AUR skipped; set AUR_SSH_PRIVATE_KEY to publish it (see PUBLISHING.md)."
+
+  winget:
+    needs: [check, crates, github-release]
+    runs-on: windows-latest
+    env:
+      TOKEN: ${{ secrets.WINGET_GITHUB_TOKEN }}
+      version: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.TOKEN != ''
+      - name: Open a pull request to microsoft/winget-pkgs (skipped if this version is already there)
+        if: env.TOKEN != ''
+        shell: pwsh
+        run: |
+          $path = "manifests/h/HostFog/Rustvel/$env:version"
+          $headers = @{ "User-Agent" = "rustvel-release"; "Authorization" = "Bearer $env:GH_TOKEN" }
+          try {
+            Invoke-RestMethod "https://api.github.com/repos/microsoft/winget-pkgs/contents/$path" -Headers $headers | Out-Null
+            Write-Output "winget already has Rustvel $env:version"
+            exit 0
+          } catch {
+            if ($_.Exception.Response.StatusCode.value__ -ne 404) { throw }
+          }
+          gh release download "v$env:version" --pattern '*.sha256' --dir sums
+          python tools/package-manifests.py --version $env:version --checksums sums --out packages
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Invoke-WebRequest https://aka.ms/wingetcreate/latest -OutFile wingetcreate.exe
+          .\wingetcreate.exe submit --token $env:TOKEN --prtitle "New version: HostFog.Rustvel version $env:version" "packages/winget/$path"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: env.TOKEN == ''
+        run: echo "::notice::winget skipped; set WINGET_GITHUB_TOKEN to publish it (see PUBLISHING.md)."

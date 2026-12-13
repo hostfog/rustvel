@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validation · Rustvel docs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0b0a);--ink:light-dark(#16130f,#f4f1ec);--soft:light-dark(#5d5750,#a39c93);--line:light-dark(#e9e5e0,#2a2622);--tint:light-dark(#faf8f6,#15130f);--acc:#ea5420;--acc-ink:light-dark(#c2410c,#ff7a45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc-ink)}
+header{position:sticky;top:0;z-index:2;display:flex;gap:20px;align-items:center;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+header a{color:var(--ink);text-decoration:none}
+.logo{font-weight:700;font-size:19px;display:flex;gap:9px;align-items:center}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow:auto;padding:24px 16px 40px max(4vw,16px);border-right:1px solid var(--line)}
+nav a{display:block;padding:6px 10px;border-radius:6px;color:var(--soft);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink);background:var(--tint)}
+nav a.on{color:var(--ink);background:var(--tint);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+main{padding:32px max(4vw,16px) 80px;max-width:860px}
+h1{font-size:clamp(32px,4vw,44px);line-height:1.1;letter-spacing:-.03em;margin:0 0 20px}
+h2{font-size:24px;letter-spacing:-.02em;margin:40px 0 12px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:28px 0 8px}
+code{font:14px "JetBrains Mono",monospace;background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+pre{background:#14110e;color:#ece6de;border-radius:10px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.6}
+pre code{background:none;border:0;padding:0;color:inherit;overflow-wrap:normal}
+.table{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pager a{text-decoration:none;font-weight:600}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:12px 16px}nav a{padding:4px 8px;font-size:14px}}
+</style>
+<header><a class="logo" href="../index.html"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ea5420"/><path d="M9 23V9h7.2c3.2 0 5 1.7 5 4.3 0 2-1.1 3.4-3 3.9L22.6 23h-3.7l-3.9-5.5h-2.6V23zm3.4-8.3h3.6c1.3 0 2-.6 2-1.6s-.7-1.6-2-1.6h-3.6z" fill="#fff"/></svg>Rustvel</a><a href="installation.html">Docs</a><a href="https://github.com/hostfog/rustvel">GitHub</a></header>
+<div class="layout"><nav><a href="installation.html">Installation</a><a href="structure.html">Directory structure</a><a href="configuration.html">Configuration</a><a href="routing.html">Routing</a><a href="middleware.html">Middleware</a><a href="controllers.html">Controllers</a><a href="requests-responses.html">Requests and responses</a><a href="validation.html" class=on>Validation</a><a href="views.html">Views</a><a href="sessions-cookies-csrf.html">Sessions, cookies and CSRF</a><a href="database.html">Database and query builder</a><a href="models.html">Models</a><a href="migrations.html">Migrations and seeding</a><a href="authentication.html">Authentication</a><a href="cache-events-queues.html">Cache, events and queues</a><a href="scheduling-mail.html">Scheduling, mail and notifications</a><a href="storage-lang-limits.html">Storage, translations, rate limits and maintenance</a><a href="testing-console.html">Testing and the console</a><a href="deployment.html">Deployment</a><a href="uploads.html">File uploads</a><a href="redis.html">Redis</a><a href="broadcasting.html">WebSockets and broadcasting</a><a href="cors.html">CORS</a><a href="authorization.html">Authorization</a><a href="api-resources.html">API resources</a><a href="frontend.html">Frontend and Vite</a><a href="react.html">React, Vue and live starter kits</a><a href="social.html">Social sign-in</a><a href="billing.html">Billing with Stripe</a><a href="search.html">Search</a><a href="dashboards.html">Queue dashboard and inspector</a><a href="admin.html">Admin panel</a><a href="deploy.html">Deploying with rustvel deploy</a><a href="feature-flags.html">Feature flags</a><a href="oauth-server.html">OAuth server</a><a href="live.html">Live components</a></nav><main><h1>Validation</h1>
+<h2>Form requests</h2>
+<p>Describe the form once, with rules on each field:</p>
+<pre><code class="language-rust">#[derive(Deserialize, Serialize, Validate)]
+#[messages(title_required = &quot;Give your post a title.&quot;)]
+pub struct StorePost {
+    #[validate(&quot;required|max:120&quot;)]
+    pub title: String,
+    #[validate(&quot;nullable|string&quot;)]
+    pub body: Option&lt;String&gt;,
+    #[validate(&quot;nullable|integer|between:1,5&quot;)]
+    pub rating: Option&lt;u8&gt;,
+}
+
+let post: StorePost = req.validate().await?;
+</code></pre>
+<p>When the input fails, a browser goes back to the form with the errors and its old input in the session; an API client gets a 422:</p>
+<pre><code class="language-json">{ &quot;message&quot;: &quot;The title field is required.&quot;, &quot;errors&quot;: { &quot;title&quot;: [&quot;The title field is required.&quot;] } }
+</code></pre>
+<p><code>integer</code>, <code>numeric</code> and <code>boolean</code> fields arrive from forms as text and are turned into real numbers and booleans before your struct is built. Passwords are never sent back to the form.</p>
+<h2>Rules given inline</h2>
+<pre><code class="language-rust">let data = req.validate_with(&amp;[(&quot;email&quot;, &quot;required|email&quot;), (&quot;age&quot;, &quot;nullable|integer|min:18&quot;)]).await?;
+let email = data[&quot;email&quot;].as_str().unwrap_or_default();
+</code></pre>
+<h2>Rules</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Passes when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>required</code></td>
+<td>present and not empty</td>
+</tr>
+<tr>
+<td><code>nullable</code>, <code>sometimes</code></td>
+<td>may be missing or empty (empty optional fields skip their other rules anyway)</td>
+</tr>
+<tr>
+<td><code>accepted</code></td>
+<td>yes, on, 1 or true (terms checkboxes)</td>
+</tr>
+<tr>
+<td><code>string</code>, <code>integer</code>, <code>numeric</code>, <code>boolean</code>, <code>array</code></td>
+<td>of that type</td>
+</tr>
+<tr>
+<td><code>email</code>, <code>url</code>, <code>uuid</code>, <code>ip</code>, <code>json</code></td>
+<td>that format</td>
+</tr>
+<tr>
+<td><code>date</code></td>
+<td><code>YYYY-MM-DD</code>, optionally with a time; a real calendar date</td>
+</tr>
+<tr>
+<td><code>alpha</code>, <code>alpha_num</code>, <code>alpha_dash</code>, <code>lowercase</code>, <code>uppercase</code></td>
+<td>those characters</td>
+</tr>
+<tr>
+<td><code>min:n</code>, <code>max:n</code>, <code>size:n</code>, <code>between:a,b</code></td>
+<td>characters for text, the value for numbers, items for arrays</td>
+</tr>
+<tr>
+<td><code>gt:n</code>, <code>gte:n</code>, <code>lt:n</code>, <code>lte:n</code></td>
+<td>compared with a number</td>
+</tr>
+<tr>
+<td><code>digits:n</code>, <code>digits_between:a,b</code></td>
+<td>that many digits</td>
+</tr>
+<tr>
+<td><code>in:a,b,c</code>, <code>not_in:a,b</code></td>
+<td>one of / none of the values</td>
+</tr>
+<tr>
+<td><code>starts_with:a,b</code>, <code>ends_with:a,b</code></td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>same:field</code>, <code>different:field</code></td>
+<td>equal to / different from another field</td>
+</tr>
+<tr>
+<td><code>confirmed</code></td>
+<td><code>field_confirmation</code> matches</td>
+</tr>
+<tr>
+<td><code>regex:/pattern/</code>, <code>not_regex:/pattern/</code></td>
+<td>matches; write it last, as a pattern may contain <code>|</code></td>
+</tr>
+<tr>
+<td><code>unique:table,column</code></td>
+<td>no row has this value (<code>unique:users,email</code>)</td>
+</tr>
+<tr>
+<td><code>unique:table,column,id</code></td>
+<td>the same, ignoring the row with this id: for edit forms, built at runtime with <code>format!</code></td>
+</tr>
+<tr>
+<td><code>exists:table,column</code></td>
+<td>a row has this value (<code>exists:categories,id</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nested input is reached with dots: <code>("address.city", "required")</code>.</p>
+<h2>Messages</h2>
+<p><code>#[messages(...)]</code> on the struct takes <code>field_rule = "..."</code> or <code>rule = "..."</code>. <code>:attribute</code>, <code>:min</code>, <code>:max</code>, <code>:other</code> and <code>:values</code> are filled in. Inline rules take messages with <code>rustvel::validate::validate_with(&amp;data, &amp;rules, &amp;messages)</code>.</p>
+<h2>Showing errors</h2>
+<pre><code class="language-html">&lt;input name=&quot;title&quot; value=&quot;{{ old('title') }}&quot;&gt;
+{% if error('title') %}&lt;p class=&quot;error&quot;&gt;{{ error('title') }}&lt;/p&gt;{% endif %}
+</code></pre>
+<p><code>errors()</code> gives every message, by field.</p>
+<p><code>unique</code> and <code>exists</code> run after the other rules pass, one query each. For an edit form:</p>
+<pre><code class="language-rust">let rule = format!(&quot;required|email|unique:users,email,{}&quot;, user.id);
+req.validate_with(&amp;[(&quot;email&quot;, rule.as_str())]).await?;
+</code></pre>
+<h2>Checks the rules can't express</h2>
+<pre><code class="language-rust">if User::query().where_(&quot;email&quot;, &amp;input.email).exists().await? {
+    return Err(Error::invalid(&quot;email&quot;, &quot;That email is taken.&quot;));
+}
+</code></pre>
+<h2>Rules of your own</h2>
+<pre><code class="language-rust">fn uppercase(value: &amp;Value, _args: &amp;[String], _data: &amp;Map&lt;String, Value&gt;) -&gt; Result&lt;(), String&gt; {
+    match value.as_str() {
+        Some(text) if text == text.to_uppercase() =&gt; Ok(()),
+        _ =&gt; Err(&quot;The :attribute must be uppercase.&quot;.into()),
+    }
+}
+
+// at boot
+validate::rule(&quot;uppercase&quot;, uppercase);
+
+// then, like any rule, with arguments after a colon when it takes some
+req.validate_with(&amp;[(&quot;code&quot;, &quot;required|uppercase&quot;)]).await?;
+</code></pre>
+<p><code>rustvel make:rule Uppercase</code> writes one.</p><div class="pager"><a href="requests-responses.html">← Requests and responses</a><a href="views.html">Views →</a></div></main></div>
+</html>

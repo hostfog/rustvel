@@ -1,0 +1,13 @@
+<div class="todos">
+  <form live:submit="add">
+    <input live:model="draft" value="{{ draft }}" placeholder="Something to do" aria-label="New item">
+    <button>Add</button>
+  </form>
+  <ul>
+    {% for item in items %}
+    <li>{{ item }} <button class="link" live:click="remove({{ loop.index0 }})">Remove</button></li>
+    {% else %}
+    <li class="muted">Nothing yet.</li>
+    {% endfor %}
+  </ul>
+</div>

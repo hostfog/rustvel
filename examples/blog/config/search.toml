@@ -1,0 +1,6 @@
+driver = "${SEARCH_DRIVER:database}"   # database or meilisearch
+prefix = ""
+
+[meilisearch]
+host = "${MEILISEARCH_HOST:http://127.0.0.1:7700}"
+key = "${MEILISEARCH_KEY:}"
