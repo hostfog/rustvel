@@ -31,7 +31,7 @@ jobs:
     outputs:
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: The tag matches the version in Cargo.toml and package.json
@@ -75,7 +75,7 @@ jobs:
           - { target: aarch64-pc-windows-msvc, os: windows-latest, run: false }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -126,7 +126,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - name: Publish the crates, dependencies first
         run: python3 tools/publish-crates.py
@@ -140,7 +140,7 @@ jobs:
       contents: read
       id-token: write   # npm provenance
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -163,7 +163,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with:
           pattern: binaries-*
@@ -189,7 +189,7 @@ jobs:
       TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
       version: ${{ needs.check.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.TOKEN != ''
       - name: Write the formula and manifest from the release's checksums
         if: env.TOKEN != ''
@@ -229,7 +229,7 @@ jobs:
       KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
       version: ${{ needs.check.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.KEY != ''
       - name: Write the PKGBUILD from the release's checksums
         if: env.KEY != ''
@@ -267,7 +267,7 @@ jobs:
       TOKEN: ${{ secrets.WINGET_GITHUB_TOKEN }}
       version: ${{ needs.check.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.TOKEN != ''
       - name: Open a pull request to microsoft/winget-pkgs (skipped if this version is already there)
         if: env.TOKEN != ''
